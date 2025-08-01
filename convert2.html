@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CurrencyX - Futuristic Exchange</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(100px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.3; }
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(139, 92, 246, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(139, 92, 246, 0.6); }
+        }
+        
+        .animate-fadeIn {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .animate-slideUp {
+            animation: slideUp 0.3s ease-out;
+        }
+        
+        .animate-shake {
+            animation: shake 0.5s ease-in-out;
+        }
+        
+        .animate-pulse-custom {
+            animation: pulse 3s infinite;
+        }
+        
+        .animate-spin-custom {
+            animation: spin 1s linear infinite;
+        }
+        
+        .animate-glow {
+            animation: glow 2s ease-in-out infinite;
+        }
+        
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+        
+        .animation-delay-4000 {
+            animation-delay: 4s;
+        }
+        
+        /* Glassmorphism effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .glass-light {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Gradient backgrounds */
+        .bg-gradient-dark {
+            background: linear-gradient(135deg, #0f172a 0%, #581c87 50%, #0f172a 100%);
+        }
+        
+        .bg-gradient-light {
+            background: linear-gradient(135deg, #dbeafe 0%, #f3e8ff 50%, #fce7f3 100%);
+        }
+        
+        /* Button hover effects */
+        .btn-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .btn-hover:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Input focus effects */
+        .input-focus {
+            transition: all 0.3s ease;
+        }
+        
+        .input-focus:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.5);
+            border-color: transparent;
+        }
+        
+        /* Select styling */
+        select {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.5rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+            padding-right: 2.5rem;
+        }
+        
+        /* Neon effects */
+        .neon-text {
+            text-shadow: 0 0 10px rgba(139, 92, 246, 0.8);
+        }
+        
+        .neon-border {
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+        }
+        
+        /* Floating elements */
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        /* Particle effects */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.6;
+            animation: particle-float 8s infinite linear;
+        }
+        
+        @keyframes particle-float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div id="app" class="min-h-screen transition-all duration-700 bg-gradient-dark overflow-hidden">
+        
+        <!-- Floating Particles -->
+        <div class="particles-container fixed inset-0 pointer-events-none z-0"></div>
+        
+        <!-- Animated Background Elements -->
+        <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+            <div class="absolute -top-40 -right-40 w-80 h-80 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse-custom floating"></div>
+            <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse-custom animation-delay-2000 floating"></div>
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-pink-500 rounded-full mix-blend-multiply filter blur-xl opacity-10 animate-pulse-custom animation-delay-4000 floating"></div>
+        </div>
+
+        <div class="relative z-10 container mx-auto px-4 py-8 min-h-screen flex flex-col">
+            
+            <!-- Header -->
+            <header class="flex items-center justify-between mb-8">
+                <div class="flex items-center space-x-3">
+                    <div class="p-3 rounded-2xl glass neon-border">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-bold text-white neon-text">CurrencyX</h1>
+                        <p class="text-white text-opacity-60 text-sm">Futuristic Exchange</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-2">
+                    <button id="themeToggle" class="p-3 rounded-xl glass hover:bg-white hover:bg-opacity-20 transition-all duration-300 transform hover:scale-110">
+                        <span class="text-xl">🌙</span>
+                    </button>
+                    <button id="settingsBtn" class="p-3 rounded-xl glass hover:bg-white hover:bg-opacity-20 transition-all duration-300 transform hover:scale-110">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Success/Error Messages -->
+            <div id="successMessage" class="hidden mb-4 p-4 rounded-2xl bg-green-500 bg-opacity-20 glass border border-green-500 border-opacity-30 text-green-300 text-center animate-fadeIn">
+            </div>
+            
+            <div id="errorMessage" class="hidden mb-4 p-4 rounded-2xl bg-red-500 bg-opacity-20 glass border border-red-500 border-opacity-30 text-red-300 text-center animate-shake">
+            </div>
+
+            <!-- Main Converter Card -->
+            <div class="flex-1 flex items-center justify-center">
+                <div class="w-full max-w-lg">
+                    <div class="p-8 rounded-3xl glass shadow-2xl hover:shadow-3xl transition-all duration-500 animate-glow">
+                        
+                        <!-- Currency Selectors -->
+                        <div class="space-y-6 mb-8">
+                            <div class="relative">
+                                <label class="block text-white text-opacity-80 text-sm font-medium mb-2">From Currency</label>
+                                <select id="fromCurrency" class="w-full p-4 rounded-2xl glass-light text-white text-lg input-focus appearance-none cursor-pointer">
+                                    <option value="USD" class="bg-slate-800 text-white">🇺🇸 USD - US Dollar</option>
+                                    <option value="EUR" class="bg-slate-800 text-white">🇪🇺 EUR - Euro</option>
+                                    <option value="GBP" class="bg-slate-800 text-white">🇬🇧 GBP - British Pound</option>
+                                    <option value="JPY" class="bg-slate-800 text-white">🇯🇵 JPY - Japanese Yen</option>
+                                    <option value="CAD" class="bg-slate-800 text-white">🇨🇦 CAD - Canadian Dollar</option>
+                                    <option value="AUD" class="bg-slate-800 text-white">🇦🇺 AUD - Australian Dollar</option>
+                                    <option value="CHF" class="bg-slate-800 text-white">🇨🇭 CHF - Swiss Franc</option>
+                                    <option value="CNY" class="bg-slate-800 text-white">🇨🇳 CNY - Chinese Yuan</option>
+                                    <option value="BTC" class="bg-slate-800 text-white">₿ BTC - Bitcoin</option>
+                                    <option value="ETH" class="bg-slate-800 text-white">Ξ ETH - Ethereum</option>
+                                </select>
+                            </div>
+
+                            <!-- Swap Button -->
+                            <div class="flex justify-center">
+                                <button id="swapBtn" class="p-3 rounded-full bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 transition-all duration-300 transform hover:scale-110 hover:rotate-180 neon-border">
+                                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <div class="relative">
+                                <label class="block text-white text-opacity-80 text-sm font-medium mb-2">To Currency</label>
+                                <select id="toCurrency" class="w-full p-4 rounded-2xl glass-light text-white text-lg input-focus appearance-none cursor-pointer">
+                                    <option value="EUR" class="bg-slate-800 text-white">🇪🇺 EUR - Euro</option>
+                                    <option value="USD" class="bg-slate-800 text-white">🇺🇸 USD - US Dollar</option>
+                                    <option value="GBP" class="bg-slate-800 text-white">🇬🇧 GBP - British Pound</option>
+                                    <option value="JPY" class="bg-slate-800 text-white">🇯🇵 JPY - Japanese Yen</option>
+                                    <option value="CAD" class="bg-slate-800 text-white">🇨🇦 CAD - Canadian Dollar</option>
+                                    <option value="AUD" class="bg-slate-800 text-white">🇦🇺 AUD - Australian Dollar</option>
+                                    <option value="CHF" class="bg-slate-800 text-white">🇨🇭 CHF - Swiss Franc</option>
+                                    <option value="CNY" class="bg-slate-800 text-white">🇨🇳 CNY - Chinese Yuan</option>
+                                    <option value="BTC" class="bg-slate-800 text-white">₿ BTC - Bitcoin</option>
+                                    <option value="ETH" class="bg-slate-800 text-white">Ξ ETH - Ethereum</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Amount Input -->
+                        <div class="mb-8">
+                            <label class="block text-white text-opacity-80 text-sm font-medium mb-2">Amount</label>
+                            <div class="relative">
+                                <input id="amountInput" type="number" value="100" placeholder="Enter amount to convert" 
+                                       class="w-full p-4 pr-12 rounded-2xl glass-light text-white text-2xl font-semibold input-focus placeholder-white placeholder-opacity-40">
+                                <svg class="absolute right-4 top-1/2 transform -translate-y-1/2 w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Convert Button -->
+                        <button id="convertBtn" class="w-full p-4 rounded-2xl bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold text-lg transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2 neon-border">
+                            <svg id="convertIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                            <span id="convertText">Convert Currency</span>
+                        </button>
+
+                        <!-- Conversion Result -->
+                        <div id="resultSection" class="hidden mt-8 p-6 rounded-2xl bg-gradient-to-r from-green-500 from-opacity-20 to-blue-500 to-opacity-20 glass border border-white border-opacity-20 animate-fadeIn">
+                            <div class="text-center">
+                                <p class="text-white text-opacity-80 text-sm mb-2">Converted Amount</p>
+                                <div class="flex items-center justify-center space-x-2 mb-4">
+                                    <span id="resultAmount" class="text-4xl font-bold text-white neon-text">0.00 EUR</span>
+                                    <button id="copyBtn" class="p-2 rounded-lg glass-light hover:bg-white hover:bg-opacity-20 transition-all duration-300 transform hover:scale-110">
+                                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                                
+                                <div id="exchangeRateInfo" class="flex items-center justify-center space-x-2 text-sm text-white text-opacity-70">
+                                    <span id="rateDisplay">1 USD = 0.85 EUR</span>
+                                    <svg id="trendIcon" class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17l9.2-9.2M17 17V7H7"/>
+                                    </svg>
+                                    <span id="trendPercent" class="text-green-400">+0.52%</span>
+                                </div>
+                                
+                                <p id="lastUpdated" class="text-xs text-white text-opacity-50 mt-2">
+                                    Last updated: Just now
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="mt-6 flex justify-center space-x-4">
+                            <button id="favoriteBtn" class="p-3 rounded-xl glass-light hover:bg-white hover:bg-opacity-20 transition-all duration-300 transform hover:scale-110">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </button>
+                            <button id="refreshBtn" class="p-3 rounded-xl glass-light hover:bg-white hover:bg-opacity-20 transition-all duration-300 transform hover:scale-110">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Favorites Panel -->
+                    <div id="favoritesPanel" class="mt-6 p-6 rounded-3xl glass-light">
+                        <h3 class="text-white font-semibold mb-4 flex items-center space-x-2">
+                            <svg class="w-5 h-5 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                            </svg>
+                            <span>⭐ Popular Pairs</span>
+                        </h3>
+                        <div class="grid grid-cols-3 gap-3" id="favoritesList">
+                            <button class="favorite-pair p-3 rounded-xl glass-light hover:bg-white hover:bg-opacity-10 border border-white border-opacity-10 text-white text-sm transition-all duration-300 transform hover:scale-105" data-pair="USD-EUR">USD→EUR</button>
+                            <button class="favorite-pair p-3 rounded-xl glass-light hover:bg-white hover:bg-opacity-10 border border-white border-opacity-10 text-white text-sm transition-all duration-300 transform hover:scale-105" data-pair="GBP-USD">GBP→USD</button>
+                            <button class="favorite-pair p-3 rounded-xl glass-light hover:bg-white hover:bg-opacity-10 border border-white border-opacity-10 text-white text-sm transition-all duration-300 transform hover:scale-105" data-pair="BTC-USD">BTC→USD</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="text-center text-white text-opacity-50 text-sm mt-8">
+                <p>⚡ Powered by CurrencyX API • Real-time rates • Secure & Fast 🚀</p>
+            </footer>
+        </div>
+
+        <!-- Settings Modal -->
+        <div id="settingsModal" class="hidden fixed inset-0 bg-black bg-opacity-50 backdrop-filter backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div class="glass rounded-3xl p-8 w-full max-w-md animate-slideUp">
+                <h2 class="text-2xl font-bold text-white mb-6 neon-text">⚙️ Settings</h2>
+                
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between p-4 rounded-2xl glass-light">
+                        <span class="text-white">Dark Mode</span>
+                        <button id="darkModeToggle" class="w-12 h-6 rounded-full transition-all duration-300 bg-purple-500 relative">
+                            <div class="w-5 h-5 bg-white rounded-full shadow-md transform transition-all duration-300 translate-x-6 absolute top-0.5" id="toggleIndicator"></div>
+                        </button>
+                    </div>
+                    
+                    <div class="p-4 rounded-2xl glass-light">
+                        <span class="text-white">🌍 Default Currency: USD</span>
+                    </div>
+                    
+                    <div class="p-4 rounded-2xl glass-light">
+                        <span class="text-white">🔄 Auto-refresh: 30s</span>
+                    </div>
+                </div>
+                
+                <button id="closeSettingsBtn" class="w-full mt-6 p-4 rounded-2xl bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold transition-all duration-300 transform hover:scale-105 neon-border">
+                    Close Settings
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // App state
+        let appState = {
+            amount: '100',
+            fromCurrency: 'USD',
+            toCurrency: 'EUR',
+            convertedAmount: '',
+            exchangeRate: null,
+            isLoading: false,
+            favorites: ['USD-EUR', 'GBP-USD', 'BTC-USD'],
+            lastUpdated: null,
+            isDarkMode: true,
+            trend: 0
+        };
+
+        // Enhanced mock exchange rates with more currencies
+        const mockRates = {
+            'USD': { 'EUR': 0.85, 'GBP': 0.73, 'JPY': 110, 'CAD': 1.25, 'AUD': 1.35, 'CHF': 0.92, 'CNY': 6.45, 'BTC': 0.000023, 'ETH': 0.00041 },
+            'EUR': { 'USD': 1.18, 'GBP': 0.86, 'JPY': 129, 'CAD': 1.47, 'AUD': 1.59, 'CHF': 1.08, 'CNY': 7.60, 'BTC': 0.000027, 'ETH': 0.00048 },
+            'GBP': { 'USD': 1.37, 'EUR': 1.16, 'JPY': 150, 'CAD': 1.71, 'AUD': 1.85, 'CHF': 1.26, 'CNY': 8.84, 'BTC': 0.000031, 'ETH': 0.00056 },
+            'JPY': { 'USD': 0.0091, 'EUR': 0.0078, 'GBP': 0.0067, 'CAD': 0.011, 'AUD': 0.012, 'CHF': 0.0084, 'CNY': 0.059, 'BTC': 0.00000021, 'ETH': 0.0000037 },
+            'CAD': { 'USD': 0.80, 'EUR': 0.68, 'GBP': 0.58, 'JPY': 88, 'AUD': 1.08, 'CHF': 0.74, 'CNY': 5.16, 'BTC': 0.000018, 'ETH': 0.00033 },
+            'AUD': { 'USD': 0.74, 'EUR': 0.63, 'GBP': 0.54, 'JPY': 81, 'CAD': 0.93, 'CHF': 0.68, 'CNY': 4.77, 'BTC': 0.000017, 'ETH': 0.00030 },
+            'CHF': { 'USD': 1.09, 'EUR': 0.93, 'GBP': 0.79, 'JPY': 120, 'CAD': 1.36, 'AUD': 1.47, 'CNY': 7.03, 'BTC': 0.000025, 'ETH': 0.00045 },
+            'CNY': { 'USD': 0.155, 'EUR': 0.132, 'GBP': 0.113, 'JPY': 17.1, 'CAD': 0.194, 'AUD': 0.209, 'CHF': 0.142, 'BTC': 0.0000036, 'ETH': 0.000064 },
+            'BTC': { 'USD': 43500, 'EUR': 36975, 'GBP': 31755, 'JPY': 4785000, 'CAD': 54375, 'AUD': 58725, 'CHF': 40020, 'CNY': 280575, 'ETH': 17.8 },
+            'ETH': { 'USD': 2440, 'EUR': 2074, 'GBP': 1781, 'JPY': 268400, 'CAD': 3050, 'AUD': 3294, 'CHF': 2245, 'CNY': 15748, 'BTC': 0.056 }
+        };
+
+        // DOM elements
+        const elements = {
+            app: document.getElementById('app'),
+            amountInput: document.getElementById('amountInput'),
+            fromCurrency: document.getElementById('fromCurrency'),
+            toCurrency: document.getElementById('toCurrency'),
+            convertBtn: document.getElementById('convertBtn'),
+            convertIcon: document.getElementById('convertIcon'),
+            convertText: document.getElementById('convertText'),
+            resultSection: document.getElementById('resultSection'),
+            resultAmount: document.getElementById('resultAmount'),
+            rateDisplay: document.getElementById('rateDisplay'),
+            trendIcon: document.getElementById('trendIcon'),
+            trendPercent: document.getElementById('trendPercent'),
+            lastUpdated: document.getElementById('lastUpdated'),
+            successMessage: document.getElementById('successMessage'),
+            errorMessage: document.getElementById('errorMessage'),
+            swapBtn: document.getElementById('swapBtn'),
+            copyBtn: document.getElementById('copyBtn'),
+            favoriteBtn: document.getElementById('favoriteBtn'),
+            refreshBtn: document.getElementById('refreshBtn'),
+            themeToggle: document.getElementById('themeToggle'),
+            settingsBtn: document.getElementById('settingsBtn'),
+            settingsModal: document.getElementById('settingsModal'),
+            closeSettingsBtn: document.getElementById('closeSettingsBtn'),
+            darkModeToggle: document.getElementById('darkModeToggle'),
+            toggleIndicator: document.getElementById('toggleIndicator'),
+            favoritesList: document.getElementById('favoritesList'),
+            particlesContainer: document.querySelector('.particles-container')
+        };
+
+        // Utility functions
+        function showMessage(message, isError = false) {
+            const messageElement = isError ? elements.errorMessage : elements.successMessage;
+            const otherElement = isError ? elements.successMessage : elements.errorMessage;
+            
+            otherElement.classList.add('hidden');
+            messageElement.textContent = message;
+            messageElement.classList.remove('hidden');
+            
+            setTimeout(() => {
+                messageElement.classList.add('hidden');
+            }, isError ? 3000 : 2000);
+        }
+
+        function formatNumber(num, currency) {
+            const decimals = ['BTC', 'ETH'].includes(currency) ? 8 : 2;
+            return new Intl.NumberFormat('en-US', {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: decimals
+            }).format(num);
+        }
+
+        function validateAmount(amount) {
+            if (!amount || isNaN(amount) || parseFloat(amount) <= 0) {
+                return 'Please enter a valid amount 💫';
+            }
+            if (parseFloat(amount) > 1000000) {
+                return 'Amount too large! Keep it under 1M 🚀';
+            }
+            return null;
+        }
+
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        function generateRandomTrend() {
+            return (Math.random() - 0.5) * 5; // Random between -2.5% and +2.5%
+        }
+
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.width = particle.style.height = Math.random() * 4 + 2 + 'px';
+            particle.style.backgroundColor = ['#8b5cf6', '#3b82f6', '#ec4899'][Math.floor(Math.random() * 3)];
+            particle.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            elements.particlesContainer.appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 8000);
+        }
+
+        // Create particles periodically
+        setInterval(createParticle, 2000);
+
+        // Core functions
+        async function convertCurrency() {
+            const amount = elements.amountInput.value;
+            const fromCurrency = elements.fromCurrency.value;
+            const toCurrency = elements.toCurrency.value;
+
+            const error = validateAmount(amount);
+            if (error) {
+                showMessage(error, true);
+                return;
+            }
+
+            if (fromCurrency === toCurrency) {
+                showMessage('Choose different currencies to see the magic happen ✨', true);
+                return;
+            }
+
+            appState.isLoading = true;
+            updateLoadingState();
+
+            // Create some visual feedback
+            createParticle();
+            createParticle();
+
+            await sleep(1200);
+
+            try {
+                const rate = mockRates[fromCurrency]?.[toCurrency] || 1;
+                const result = parseFloat(amount) * rate;
+                const trend = generateRandomTrend();
+                
+                appState.convertedAmount = result;
+                appState.exchangeRate = rate;
+                appState.trend = trend;
+                appState.lastUpdated = new Date();
+
+                updateResult(result, toCurrency, rate, fromCurrency, trend);
+                showMessage('✨ Conversion completed successfully!');
+                
+            } catch (error) {
+                showMessage('Oops! Something went wrong. Please try again 🔄', true);
+            } finally {
+                appState.isLoading = false;
+                updateLoadingState();
+            }
+        }
+
+        function updateLoadingState() {
+            if (appState.isLoading) {
+                elements.convertBtn.disabled = true;
+                elements.convertText.textContent = 'Converting...';
+                elements.convertIcon.classList.add('animate-spin-custom');
+            } else {
+                elements.convertBtn.disabled = false;
+                elements.convertText.textContent = 'Convert Currency';
+                elements.convertIcon.classList.remove('animate-spin-custom');
+            }
+        }
+
+        function updateResult(amount, toCurrency, rate, fromCurrency, trend) {
+            const formattedAmount = formatNumber(amount, toCurrency);
+            const formattedRate = formatNumber(rate, toCurrency);
+            
+            elements.resultAmount.textContent = `${formattedAmount} ${toCurrency}`;
+            elements.rateDisplay.textContent = `1 ${fromCurrency} = ${formattedRate} ${toCurrency}`;
+            
+            // Update trend
+            const isPositive = trend >= 0;
+            elements.trendPercent.textContent = `${isPositive ? '+' : ''}${trend.toFixed(2)}%`;
+            elements.trendPercent.className = isPositive ? 'text-green-400' : 'text-red-400';
+            elements.trendIcon.className = `w-4 h-4 ${isPositive ? 'text-green-400' : 'text-red-400'}`;
+            
+            if (isPositive) {
+                elements.trendIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17l9.2-9.2M17 17V7H7"/>';
+            } else {
+                elements.trendIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 7l-9.2 9.2M7 7v10h10"/>';
+            }
+            
+            elements.lastUpdated.textContent = `Last updated: ${new Date().toLocaleTimeString()}`;
+            elements.resultSection.classList.remove('hidden');
+        }
+
+        function swapCurrencies() {
+            const fromValue = elements.fromCurrency.value;
+            const toValue = elements.toCurrency.value;
+            
+            elements.fromCurrency.value = toValue;
+            elements.toCurrency.value = fromValue;
+            
+            showMessage('🔄 Currencies swapped!');
+            
+            // Auto-convert if there's a valid amount
+            if (elements.amountInput.value && !appState.isLoading) {
+                setTimeout(convertCurrency, 500);
+            }
+        }
+
+        function copyResult() {
+            const resultText = elements.resultAmount.textContent;
+            navigator.clipboard.writeText(resultText).then(() => {
+                showMessage('📋 Copied to clipboard!');
+            }).catch(() => {
+                showMessage('Unable to copy. Please try again.', true);
+            });
+        }
+
+        function toggleTheme() {
+            appState.isDarkMode = !appState.isDarkMode;
+            
+            if (appState.isDarkMode) {
+                elements.app.className = elements.app.className.replace('bg-gradient-light', 'bg-gradient-dark');
+                elements.themeToggle.innerHTML = '<span class="text-xl">🌙</span>';
+            } else {
+                elements.app.className = elements.app.className.replace('bg-gradient-dark', 'bg-gradient-light');
+                elements.themeToggle.innerHTML = '<span class="text-xl">☀️</span>';
+            }
+            
+            showMessage(`🎨 Switched to ${appState.isDarkMode ? 'dark' : 'light'} mode!`);
+        }
+
+        function refreshRates() {
+            showMessage('🔄 Refreshing exchange rates...');
+            elements.refreshBtn.style.transform = 'rotate(360deg)';
+            
+            setTimeout(() => {
+                elements.refreshBtn.style.transform = 'rotate(0deg)';
+                showMessage('✅ Rates updated successfully!');
+                
+                // Auto-convert if there's a result showing
+                if (!elements.resultSection.classList.contains('hidden') && !appState.isLoading) {
+                    convertCurrency();
+                }
+            }, 1000);
+        }
+
+        function handleFavoritePair(pair) {
+            const [from, to] = pair.split('-');
+            elements.fromCurrency.value = from;
+            elements.toCurrency.value = to;
+            
+            showMessage(`⭐ Selected ${pair} pair!`);
+            
+            // Auto-convert
+            if (elements.amountInput.value && !appState.isLoading) {
+                setTimeout(convertCurrency, 300);
+            }
+        }
+
+        // Event listeners
+        elements.convertBtn.addEventListener('click', convertCurrency);
+        elements.swapBtn.addEventListener('click', swapCurrencies);
+        elements.copyBtn.addEventListener('click', copyResult);
+        elements.themeToggle.addEventListener('click', toggleTheme);
+        elements.refreshBtn.addEventListener('click', refreshRates);
+
+        // Settings modal
+        elements.settingsBtn.addEventListener('click', () => {
+            elements.settingsModal.classList.remove('hidden');
+        });
+
+        elements.closeSettingsBtn.addEventListener('click', () => {
+            elements.settingsModal.classList.add('hidden');
+        });
+
+        elements.settingsModal.addEventListener('click', (e) => {
+            if (e.target === elements.settingsModal) {
+                elements.settingsModal.classList.add('hidden');
+            }
+        });
+
+        elements.darkModeToggle.addEventListener('click', () => {
+            toggleTheme();
+            // Update toggle indicator
+            if (appState.isDarkMode) {
+                elements.toggleIndicator.style.transform = 'translateX(1.5rem)';
+            } else {
+                elements.toggleIndicator.style.transform = 'translateX(0)';
+            }
+        });
+
+        // Amount input real-time validation
+        elements.amountInput.addEventListener('input', (e) => {
+            const value = e.target.value;
+            if (value && !isNaN(value) && parseFloat(value) > 0) {
+                e.target.style.borderColor = 'rgba(139, 92, 246, 0.5)';
+            } else {
+                e.target.style.borderColor = 'rgba(239, 68, 68, 0.5)';
+            }
+        });
+
+        // Enter key to convert
+        elements.amountInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !appState.isLoading) {
+                convertCurrency();
+            }
+        });
+
+        // Favorite pairs
+        document.querySelectorAll('.favorite-pair').forEach(button => {
+            button.addEventListener('click', () => {
+                const pair = button.dataset.pair;
+                handleFavoritePair(pair);
+            });
+        });
+
+        // Auto-convert on currency change
+        elements.fromCurrency.addEventListener('change', () => {
+            if (elements.amountInput.value && !appState.isLoading) {
+                setTimeout(convertCurrency, 300);
+            }
+        });
+
+        elements.toCurrency.addEventListener('change', () => {
+            if (elements.amountInput.value && !appState.isLoading) {
+                setTimeout(convertCurrency, 300);
+            }
+        });
+
+        // Initialize with some particles
+        for (let i = 0; i < 3; i++) {
+            setTimeout(createParticle, i * 1000);
+        }
+
+        // Auto-refresh every 30 seconds if there's a conversion showing
+        setInterval(() => {
+            if (!elements.resultSection.classList.contains('hidden') && !appState.isLoading) {
+                // Silent refresh - update trend only
+                const trend = generateRandomTrend();
+                const isPositive = trend >= 0;
+                elements.trendPercent.textContent = `${isPositive ? '+' : ''}${trend.toFixed(2)}%`;
+                elements.trendPercent.className = isPositive ? 'text-green-400' : 'text-red-400';
+            }
+        }, 30000);
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey || e.metaKey) {
+                switch (e.key) {
+                    case 'Enter':
+                        e.preventDefault();
+                        if (!appState.isLoading) convertCurrency();
+                        break;
+                    case 's':
+                        e.preventDefault();
+                        swapCurrencies();
+                        break;
+                    case 'r':
+                        e.preventDefault();
+                        refreshRates();
+                        break;
+                }
+            }
+        });
+
+        console.log('🚀 CurrencyX loaded successfully!');
+        console.log('💡 Keyboard shortcuts: Ctrl+Enter (convert), Ctrl+S (swap), Ctrl+R (refresh)');
+    </script>
+</body>
+</html>
